@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="header">
+    <text class="header-title">我的纪念日</text>
+    <text class="header-count">{{anniversaries.length}} 个纪念日</text>
+  </view>
+
+  <view wx:if="{{anniversaries.length === 0}}" class="empty-state">
+    <text class="empty-state-icon">📅</text>
+    <text class="empty-state-text">还没有纪念日</text>
+    <button class="btn-primary" bindtap="goToAdd">添加第一个纪念日</button>
+  </view>
+
+  <view wx:else class="list">
+    <view 
+      wx:for="{{anniversaries}}" 
+      wx:key="id" 
+      class="card"
+      bindtap="goToEdit"
+      data-id="{{item.id}}"
+    >
+      <view class="card-header">
+        <view class="card-title-row">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-date-type">{{item.dateType === 'lunar' ? '农历' : '公历'}}</text>
+        </view>
+        <text class="card-date">{{item.displayDate}}</text>
+      </view>
+
+      <view class="card-body">
+        <view class="countdown {{item.countdown.isPast ? 'past' : (item.countdown.isToday ? 'today' : '')}}">
+          <text class="countdown-days">{{item.countdown.days === 0 ? item.countdown.text : item.countdown.days}}</text>
+          <text class="countdown-label">{{item.countdown.days === 0 ? '' : '天'}}</text>
+        </view>
+
+        <view class="card-actions">
+          <view class="action-btn" catchtap="toggleReminder" data-id="{{item.id}}">
+            <text class="action-icon {{item.reminderEnabled ? 'active' : ''}}">🔔</text>
+          </view>
+          <view class="action-btn" catchtap="deleteAnniversary" data-id="{{item.id}}">
+            <text class="action-icon">🗑️</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <text class="card-repeat">{{item.repeatType === 'yearly' ? '每年重复' : '仅提醒一次'}}</text>
+        <text class="card-reminder-status">{{item.reminderEnabled ? '提醒已开启' : '提醒已关闭'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="goToAdd">
+    <text class="add-btn-icon">+</text>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="form-label">纪念日标题</text>
+      <input 
+        class="form-input" 
+        placeholder="如：生日、结婚纪念日" 
+        value="{{title}}"
+        bindinput="onTitleInput"
+        maxlength="20"
+      />
+      <text class="form-hint">最多20个字符</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">日期类型</text>
+      <view class="radio-group">
+        <view 
+          class="radio-item {{dateType === 'solar' ? 'selected' : ''}}" 
+          bindtap="onDateTypeChange"
+          data-type="solar"
+        >
+          <text class="radio-icon">☀️</text>
+          <text class="radio-text">公历</text>
+        </view>
+        <view 
+          class="radio-item {{dateType === 'lunar' ? 'selected' : ''}}" 
+          bindtap="onDateTypeChange"
+          data-type="lunar"
+        >
+          <text class="radio-icon">🌙</text>
+          <text class="radio-text">农历</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">选择日期</text>
+      <picker 
+        mode="date" 
+        value="{{solarDate}}" 
+        bindchange="onSolarDateChange"
+        wx:if="{{dateType === 'solar'}}"
+      >
+        <view class="picker">
+          <text>{{solarDate || '请选择公历日期'}}</text>
+        </view>
+      </picker>
+      
+      <view wx:else class="lunar-picker">
+        <picker-view 
+          class="lunar-picker-view" 
+          value="{{lunarPickerValue}}" 
+          bindchange="onLunarDateChange"
+        >
+          <picker-view-column>
+            <view wx:for="{{lunarYears}}" wx:key="*this" class="picker-item">{{item}}年</view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{lunarMonths}}" wx:key="*this" class="picker-item">{{item}}月</view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{lunarDays}}" wx:key="*this" class="picker-item">{{item}}日</view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">重复规则</text>
+      <view class="radio-group">
+        <view 
+          class="radio-item {{repeatType === 'yearly' ? 'selected' : ''}}" 
+          bindtap="onRepeatTypeChange"
+          data-type="yearly"
+        >
+          <text class="radio-text">每年重复</text>
+        </view>
+        <view 
+          class="radio-item {{repeatType === 'once' ? 'selected' : ''}}" 
+          bindtap="onRepeatTypeChange"
+          data-type="once"
+        >
+          <text class="radio-text">仅提醒一次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">开启提醒</text>
+      <view class="switch-row">
+        <text class="switch-desc">在纪念日当天发送微信提醒</text>
+        <switch 
+          checked="{{reminderEnabled}}" 
+          bindchange="onReminderChange"
+          color="#4a90d9"
+        />
+      </view>
+    </view>
+
+    <view class="preview" wx:if="{{previewText}}">
+      <text class="preview-label">预览</text>
+      <text class="preview-text">{{previewText}}</text>
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <button class="btn-primary btn-block" bindtap="onSave">保存修改</button>
+    <button class="btn-default btn-block" bindtap="onCancel">取消</button>
+  </view>
+</view>
